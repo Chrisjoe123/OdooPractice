@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== SCHOOL VIEWS ==================== -->
+
+    <record id="view_school_school_list" model="ir.ui.view">
+        <field name="name">school.school.list</field>
+        <field name="model">school.school</field>
+        <field name="arch" type="xml">
+            <list string="Schools">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_school_form" model="ir.ui.view">
+        <field name="name">school.school.form</field>
+        <field name="model">school.school</field>
+        <field name="arch" type="xml">
+            <form string="School">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_school" model="ir.actions.act_window">
+        <field name="name">Schools</field>
+        <field name="res_model">school.school</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ==================== STUDENT VIEWS ==================== -->
+
+    <record id="search_student" model="ir.ui.view">
+        <field name="name">search.student</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search string="Search Students">
+                <field name="name" string="Student Name"/>
+                <field name="age" string="Age"/>
+                <field name="school_id" string="School"/>
+                <filter string="Adults Only"
+                    name="adults_only"
+                    domain="[('age', '>=', 18)]"
+                />
+                <filter string="Children Only"
+                    name="children_only"
+                    domain="[('age', '&lt;', 18)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="view_school_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list string="Students">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="school_id"/>
+                <field name="is_adult"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="school_id"/>
+                        <field name="is_adult"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ==================== MENUS ==================== -->
+
+    <menuitem id="menu_school_root"
+              name="School"
+              sequence="10"/>
+
+    <menuitem id="menu_school_schools"
+              name="Schools"
+              parent="menu_school_root"
+              action="action_school_school"
+              sequence="10"/>
+
+    <menuitem id="menu_school_students"
+              name="Students"
+              parent="menu_school_root"
+              action="action_school_student"
+              sequence="20"/>
+
+</odoo>

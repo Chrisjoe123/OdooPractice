@@ -1,0 +1,19 @@
+# -*- coding: utf-8 -*-
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+
+{
+    'name' : 'School Apps',
+    'version': '1.0.0',
+    'category': 'General',
+    'depends' : [],
+    'description': """
+    School Management System
+    """,
+    'data': [
+        'security/ir.model.access.csv',
+        'views/student_views.xml',
+    ],
+    'installable': True,
+    'author': 'Odoo S.A.',
+    'license': 'LGPL-3',
+}
