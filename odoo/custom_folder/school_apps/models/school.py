@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from odoo import models, fields
 from odoo.tools import drop_view_if_exists
 
@@ -10,6 +9,13 @@ class School(models.Model):
     _table = 'school_school_view'
 
     name = fields.Char(string='School Name', readonly=True)
+
+    student_ids = fields.One2many(
+        'school.student',
+        'school_id',
+        string='Students',
+        readonly=True
+    )
 
     def init(self):
         drop_view_if_exists(self.env.cr, self._table)

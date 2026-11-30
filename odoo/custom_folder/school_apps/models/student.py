@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import models, fields, api
+from odoo import models, fields
 from odoo.tools import drop_view_if_exists
 
 
@@ -12,12 +12,6 @@ class Student(models.Model):
     name = fields.Char(string='Student Name', readonly=True)
     age = fields.Integer(string='Age', readonly=True)
     school_id = fields.Many2one('school.school', string='School', readonly=True)
-    is_adult = fields.Boolean(string='Is Adult', compute='_compute_is_adult')
-
-    @api.depends('age')
-    def _compute_is_adult(self):
-        for record in self:
-            record.is_adult = record.age >= 18
     
     def init(self):
         drop_view_if_exists(self.env.cr, self._table)
