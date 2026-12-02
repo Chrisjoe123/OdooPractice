@@ -12,6 +12,11 @@
                 <filter name="adult_students"
                         string="Adult Students"
                         domain="[('age', '>=', 18)]"/>
+                <group name="group_by">
+                    <filter name="group_by_school"
+                            string="School"
+                            context="{'group_by':'school_id'}"/>
+                </group>
             </search>
         </field>
     </record>
