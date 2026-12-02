@@ -9,6 +9,9 @@
                 <field name="name" string="Student Name"/>
                 <field name="age" string="Age"/>
                 <field name="school_id" string="School"/>
+                <filter name="adult_students"
+                        string="Adult Students"
+                        domain="[('age', '>=', 18)]"/>
             </search>
         </field>
     </record>
