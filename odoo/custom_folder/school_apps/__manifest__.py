@@ -14,6 +14,7 @@
         'views/school_views.xml',
         'views/student_views.xml',
         'views/school_menus.xml',
+        'views/product_view.xml'
     ],
     'assets': {
         'web.assets_backend': [

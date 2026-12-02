@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="view_product_list" model="ir.ui.view">
+        <field name="name">school.product.list</field>
+        <field name="model">school.product</field>
+        <field name="arch" type="xml">
+            <list string="Products">
+                <field name="default_code"/>
+                <field name="name"/>
+                <field name="sale_price"/>
+                <field name="cost_price"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+</odoo>
