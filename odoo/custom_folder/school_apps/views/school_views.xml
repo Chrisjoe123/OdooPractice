@@ -6,7 +6,8 @@
         <field name="model">school.school</field>
         <field name="arch" type="xml">
             <list string="Schools">
-                <field name="name"/>
+                <field name="name" width="50%"/>
+                <field name="student_count" width="50%"/>
             </list>
         </field>
     </record>

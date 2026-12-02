@@ -1,0 +1,4 @@
+.o_list_view th[data-name="student_count"] .o_list_number_th,
+.o_list_view td[name="student_count"].o_list_number {
+    text-align: left !important;
+}

@@ -15,6 +15,11 @@
         'views/student_views.xml',
         'views/school_menus.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'school_apps/static/src/css/school_list.css',
+        ],
+    },
     'installable': True,
     'author': 'Odoo S.A.',
     'license': 'LGPL-3',
